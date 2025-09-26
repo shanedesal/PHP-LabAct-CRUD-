@@ -3,8 +3,71 @@
 <html>
 
 <head>
-    <title>View Students</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>View</title>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteModalLabel">
+                        Confirm Delete
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <div class="text-danger" style="font-size: 3rem;">⚠️</div>
+                    </div>
+                    <p class="text-center mb-3">Are you sure you want to delete this student record?</p>
+                    <div class="card border-danger">
+                        <div class="card-body">
+                            <h6 class="card-title text-danger mb-2">Student Information:</h6>
+                            <p class="mb-1"><strong>Name:</strong> <span id="studentName"></span></p>
+                            <p class="mb-0"><strong>Email:</strong> <span id="studentEmail"></span></p>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-3 mb-0" role="alert">
+                        <small>⚠️ This action cannot be undone.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        🗑️ Delete Student
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        let deleteStudentId = null;
+
+        function confirmDelete(id, name, email) {
+            deleteStudentId = id;
+            document.getElementById('studentName').textContent = name;
+            document.getElementById('studentEmail').textContent = email;
+
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            deleteModal.show();
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+            if (deleteStudentId) {
+                window.location.href = 'delete.php?id=' + deleteStudentId;
+            }
+        });
+    </script>
+    </body>
+
+</html>s</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -69,7 +132,7 @@
       <td>{$row['course']}</td>
       <td class='text-center'>
         <a href='udpate.php?id={$row['id']}' class='btn btn-outline-primary btn-sm me-1'>Edit</a>
-        <a href='delete.php?id={$row['id']}' class='btn btn-outline-danger btn-sm' onclick='return confirm(\"Are you sure you want to delete this student?\")'>Delete</a>
+        <button class='btn btn-outline-danger btn-sm' onclick='confirmDelete({$row['id']}, \"{$row['name']}\", \"{$row['email']}\")'>Delete</button>
       </td>
     </tr>";
                                         }
